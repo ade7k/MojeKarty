@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardValue — wycena kart TCG</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c31;--panel2:#1a2741;--text:#f4f7ff;--muted:#a9b5ce;--line:#2a3958;--accent:#8ca9ff;--green:#73d6ae;--yellow:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1d2b50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#799bff,#7256cf);display:grid;place-items:center;font-size:22px}.pill{border:1px solid #38517e;color:#b9caff;padding:6px 11px;border-radius:30px;font-size:12px}.hero{max-width:700px;margin-bottom:26px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);font-size:16px;margin:0}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:linear-gradient(180deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 40px #0002}.panel h2{font-size:17px;margin:0 0 16px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:11px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:#263b68;border-color:#7899ff;color:white}.upload{min-height:230px;border:1.5px dashed #536b99;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;background:#0e1729}.upload:hover{border-color:var(--accent)}.upload .camera{font-size:36px;margin-bottom:6px}.upload strong{font-size:15px}.upload small{color:var(--muted);margin-top:5px}.preview{max-width:100%;max-height:270px;object-fit:contain;border-radius:12px;display:none;margin:0 auto 10px}.field{display:block;margin:14px 0 0}.field span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:#0b1425;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:18px;background:linear-gradient(100deg,#7898ff,#9679ff);color:#081126;font-weight:800;font-size:15px;cursor:pointer}.btn:hover{filter:brightness(1.08)}.hint{color:var(--muted);font-size:12px;margin-top:10px}.results{display:none;margin-top:18px}.resultHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.status{font-size:11px;color:var(--yellow);border:1px solid #6c5730;padding:5px 8px;border-radius:20px}.source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.source b{display:block}.source small{color:var(--muted)}.source a{color:#b9caff;text-decoration:none;font-weight:700;white-space:nowrap}.source a:hover{text-decoration:underline}.listing{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.listing img{width:78px;height:88px;object-fit:contain;background:#0b1425;border-radius:10px}.price{font-size:21px;font-weight:850;color:var(--green)}.meta{font-size:11px;color:var(--muted);margin:3px 0}.buy{display:inline-block;margin-top:7px;background:#263b68;color:white;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:750}.notice{background:#18243b;border:1px solid #354969;border-radius:13px;padding:13px;color:#c6d2e8;font-size:12px;margin-top:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.step{background:#111b30;border:1px solid var(--line);border-radius:14px;padding:13px}.step b{display:block;margin:4px 0}.step small{color:var(--muted)}footer{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}@media(max-width:720px){.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.top{margin-bottom:28px}.panel{padding:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div>CardValue</div><div class="pill">Pokémon · Naruto Mythos TCG</div></header>
+<section class="hero"><div class="eyebrow">TCG price finder</div><h1>Sprawdź, ile naprawdę warta jest Twoja karta.</h1><p>Dodaj zdjęcie. CardValue odczyta kartę, wyszuka aukcje i pokaże ceny oraz konkretne oferty bezpośrednio tutaj.</p></section>
+<div class="layout">
+<section class="panel"><h2>① Zeskanuj kartę</h2><div class="tabs"><button class="tab active" data-game="pokemon">Pokémon</button><button class="tab" data-game="naruto">Naruto Mythos</button></div>
+<label class="upload" for="photo"><img id="preview" class="preview" alt="Podgląd zdjęcia karty"><div id="uploadText"><div class="camera">📷</div><strong>Zrób zdjęcie lub wybierz z galerii</strong><small>Najlepiej sfotografuj przód karty na prostym tle.<br>Możesz też dodać zdjęcie rewersu.</small></div></label><input id="photo" type="file" accept="image/*" capture="environment" hidden>
+<div id="scanStatus" class="notice" role="status" aria-live="polite" style="display:none;margin-top:14px"></div>
+<div id="detected" class="notice" style="display:none"><b>Odczytane informacje</b><div id="detectedText" style="margin-top:6px"></div><small style="display:block;margin-top:7px">Sprawdź, czy OCR poprawnie odczytał kartę. Zdjęcie pozostaje w Twojej przeglądarce.</small></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#b9caff;font-weight:700">Popraw dane ręcznie (opcjonalnie)</summary>
+<div class="row"><label class="field"><span>Nazwa karty</span><input id="name" placeholder="Odczyta się ze zdjęcia"></label><label class="field"><span>Numer karty</span><input id="number" placeholder="Odczyta się ze zdjęcia"></label></div>
+<div class="row"><label class="field"><span>Seria / zestaw</span><input id="set" placeholder="np. Base Set"></label><label class="field"><span>Język</span><select id="language"><option>Dowolny</option><option>Angielski</option><option>Polski</option><option>Japoński</option><option>Niemiecki</option><option>Francuski</option></select></label></div>
+<div class="row"><label class="field"><span>Wariant / rzadkość</span><input id="variant" placeholder="np. Holo, 1st Edition"></label><label class="field"><span>Stan karty</span><select id="condition"><option>Dowolny</option><option>Near Mint</option><option>Lightly Played</option><option>Moderately Played</option><option>Heavily Played</option><option>Damaged</option></select></label></div>
+</details>
+<button class="btn" id="search" disabled>Najpierw dodaj zdjęcie karty</button><div class="hint">Po dodaniu zdjęcia aplikacja spróbuje automatycznie odczytać nazwę i numer. Jeśli tekst jest niewyraźny, możesz poprawić go w opcjonalnych ustawieniach.</div>
+</section>
+<section class="panel"><h2>② Znalezione aukcje i ceny</h2><div id="empty" style="padding:34px 8px;text-align:center;color:var(--muted)"><div style="font-size:38px">🔎</div><b style="display:block;color:var(--text);margin:8px">Tutaj pojawią się znalezione karty i ich ceny</b><span>Dodaj zdjęcie karty. Wyszukiwanie rozpocznie się automatycznie po odczytaniu tekstu.</span></div>
+<div class="results" id="results"><div class="resultHead"><b id="resultTitle">Charizard</b><span class="status">Dopasowanie do weryfikacji</span></div><p style="color:var(--muted);font-size:13px;margin:0 0 10px">Otwórz wyniki w serwisach. Sprawdź zdjęcia, numer, zestaw, język i stan — podobna nazwa nie oznacza tej samej karty.</p>
+<div id="links"></div><div class="notice"><b>Ważne — autentyczność</b><br>Ta wersja pomaga znaleźć porównywalne oferty, ale nie potwierdza automatycznie oryginalności. Przed zakupem sprawdź zdjęcia przodu i tyłu, detale druku, sprzedawcę oraz możliwość zwrotu.</div>
+</div></section></div>
+<div class="steps"><div class="step">① <b>Rozpoznaj wydanie</b><small>Nazwa, numer, set, język i wariant.</small></div><div class="step">② <b>Porównaj podobne oferty</b><small>Oddziel aktywne ogłoszenia od zakończonych sprzedaży.</small></div><div class="step">③ <b>Oceń stan i oryginalność</b><small>Nie mieszaj kart surowych z ocenionymi przez PSA/BGS.</small></div></div>
+<footer>CardValue — aktualne oferty pobierane na żądanie z eBay Browse API. Ceny mogą się zmienić po odświeżeniu oferty.</footer>
+</main>
+<script>
+// Jeśli ten plik HTML będzie otwierany lokalnie (file://), wklej tu adres wdrożonego serwera, np. https://cardvalue.onrender.com.
+// Gdy strona jest otwarta z tego samego hostingu co serwer, zostaw pusty tekst.
+const API_BASE_URL = '';
+let game='pokemon';
+const statusBox=document.getElementById('scanStatus');
+const setStatus=(msg)=>{statusBox.style.display='block';statusBox.textContent=msg;};
+function cleanLine(x){return x.replace(/[|]/g,'I').replace(/\s+/g,' ').trim();}
+function extractCardData(text){
+  const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
+  const numberMatch=text.match(/\b(\d{1,3})\s*[/]\s*(\d{1,3})\b/);
+  let name='';
+  const ignored=/^(pokemon|pok[eé]mon|stage|basic|evolves from|hp ?\d+|weakness|resistance|retreat|illus\.|©|\d+\s*[/]\s*\d+)$/i;
+  for(const raw of lines.slice(0,12)){
+    let candidate=raw.replace(/\bHP\s*\d+\b/ig,'').replace(/\b(BASIC|STAGE\s*[12])\b/ig,'').replace(/[^A-Za-zÀ-ž'’ .-]/g,' ').replace(/\s+/g,' ').trim();
+    if(candidate.length>2 && candidate.length< thirty && !ignored.test(candidate) && !/^(weakness|resistance|retreat|ability|rule|illustrator)/i.test(candidate)){name=candidate;break;}
+  }
+  return {name,number:numberMatch?numberMatch[1]+'/'+numberMatch[2]:'',lines};
+}
+const thirty=30;
+async function scanImage(file){
+  setStatus('Przygotowuję zdjęcie do rozpoznawania…');
+  const btn=document.getElementById('search');btn.disabled=true;btn.textContent='Odczytywanie karty…';
+  try{
+    if(!window.Tesseract){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Nie udało się pobrać silnika OCR. Sprawdź połączenie z internetem.'));document.head.appendChild(sc);});}
+    setStatus('Rozpoznaję tekst na karcie. To może potrwać kilkanaście sekund…');
+    const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')setStatus('Odczytywanie tekstu: '+Math.round((m.progress||0)*100)+'%');}});
+    const result=await worker.recognize(file);await worker.terminate();
+    const data=extractCardData(result.data.text||'');
+    if(data.name)document.getElementById('name').value=data.name;
+    if(data.number)document.getElementById('number').value=data.number;
+    const detected=document.getElementById('detected');detected.style.display='block';
+    document.getElementById('detectedText').innerHTML='Nazwa: <b>'+escapeHtml(data.name||'nie udało się odczytać')+'</b><br>Numer: <b>'+escapeHtml(data.number||'nie udało się odczytać')+'</b><br>Gra: <b>'+ (game==='pokemon'?'Pokémon':'Naruto Mythos')+'</b>';
+    if(data.name||data.number){setStatus('Odczytano kartę. Automatycznie szukam teraz aukcji i cen…');btn.disabled=false;btn.textContent='Szukaj ponownie';searchCard();}
+    else{setStatus('Nie udało się pewnie odczytać nazwy ani numeru. Spróbuj zrobić ostre zdjęcie całej karty, prosto z góry. Możesz też poprawić dane ręcznie.');btn.disabled=false;btn.textContent='Wyszukaj po odczytanych danych';}
+    document.getElementById('ocrRaw')?.remove();
+    const raw=document.createElement('details');raw.id='ocrRaw';raw.style.marginTop='10px';raw.innerHTML='<summary style="cursor:pointer;color:#b9caff">Pokaż tekst odczytany ze zdjęcia</summary><pre style="white-space:pre-wrap;color:#a9b5ce;font-size:11px"></pre>';raw.querySelector('pre').textContent=result.data.text||'(brak tekstu)';detected.appendChild(raw);
+  }catch(err){console.error(err);setStatus('Błąd rozpoznawania: '+err.message+'. Możesz poprawić dane ręcznie w sekcji poniżej.');btn.disabled=false;btn.textContent='Wyszukaj kartę';}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');game=b.dataset.game;document.getElementById('detected').style.display='none';}));
+document.getElementById('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const img=document.getElementById('preview');img.src=url;img.style.display='block';document.getElementById('uploadText').style.display='none';document.getElementById('name').value='';document.getElementById('number').value='';scanImage(f);});
+function enc(s){return encodeURIComponent(s.trim())}
+function money(value,currency){try{return new Intl.NumberFormat('pl-PL',{style:'currency',currency}).format(value)}catch{return value+' '+currency}}
+async function searchCard(){
+ const name=document.getElementById('name').value.trim(), number=document.getElementById('number').value.trim();
+ const set=document.getElementById('set').value.trim(), variant=document.getElementById('variant').value.trim(), language=document.getElementById('language').value;
+ if(!name&&!number){setStatus('Nie udało się odczytać nazwy ani numeru. Zrób wyraźniejsze zdjęcie.');return;}
+ const btn=document.getElementById('search');btn.disabled=true;btn.textContent='Szukam aukcji i cen…';
+ document.getElementById('empty').style.display='block';document.getElementById('empty').innerHTML='<div style="font-size:34px">⌛</div><b style="display:block;color:var(--text);margin:8px">Szukam prawdziwych ofert…</b><span>Łączę się z bazą aukcji i pobieram ceny.</span>';document.getElementById('results').style.display='none';
+ try{
+  if(location.protocol==='file:' && !API_BASE_URL.trim()) throw new Error('Ten plik HTML jest otwarty z dysku. Administrator musi wkleić adres publicznego serwera do zmiennej API_BASE_URL na początku kodu.');
+  const apiRoot=API_BASE_URL.trim().replace(/\/$/,'');
+  const r=await fetch(`${apiRoot}/api/search`,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,number,set,variant,language:language==='Dowolny'?'':language,game})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Błąd wyszukiwania');
+  const items=data.items||[];document.getElementById('empty').style.display='none';document.getElementById('results').style.display='block';
+  document.getElementById('resultTitle').textContent=[name,number,set].filter(Boolean).join(' · ')||'Rozpoznana karta';
+  const badge=document.querySelector('#results .status');badge.textContent=data.strictMatch?'Dopasowanie nazwy i numeru':'Podobne wyniki – sprawdź wariant';badge.style.color=data.strictMatch?'var(--green)':'var(--yellow)';
+  const prices=items.map(x=>x.price).filter(Number.isFinite), avg=prices.length?prices.reduce((a,b)=>a+b,0)/prices.length:null;
+  const summary=avg===null?'':`<div class="notice"><b>Średnia cena znalezionych ofert: ${money(avg,items[0].currency)}</b><br><span style="color:var(--muted)">Na podstawie ${prices.length} aktywnych ofert. To ceny wystawienia, nie potwierdzone ceny sprzedaży.</span></div>`;
+  const list=items.length?items.map(x=>`<article class="listing">${x.image?`<img src="${escapeHtml(x.image)}" alt="Zdjęcie oferty" loading="lazy">`:'<div>🃏</div>'}<div><h3>${escapeHtml(x.title)}</h3><div class="price">${money(x.price,x.currency)}</div><div class="meta">Stan: ${escapeHtml(x.condition)}${x.shipping!==null?' · dostawa: '+money(x.shipping,x.shippingCurrency):''}</div><div class="meta">Sprzedawca: ${escapeHtml(x.seller||'nie podano')} ${x.location?'· '+escapeHtml(x.location):''}</div><a class="buy" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">Zobacz tę konkretną aukcję ↗</a></div></article>`).join(''):'<div class="notice">Nie znaleziono ofert dla tej karty. Spróbuj ponownie z ostrzejszym zdjęciem.</div>';
+  document.getElementById('links').innerHTML=`<div class="notice">${escapeHtml(data.note||'')}</div>${summary}${list}`;const fetched=data.fetchedAt?new Date(data.fetchedAt).toLocaleString('pl-PL'):'';
+  setStatus(`Pobrano teraz: ${fetched}. Znaleziono ${items.length} ofert eBay.`);
+ }catch(err){document.getElementById('empty').style.display='block';document.getElementById('empty').innerHTML='<div style="font-size:34px">⚠️</div><b style="display:block;color:var(--text);margin:8px">Nie udało się pobrać cen</b><span>'+escapeHtml(err.message)+'</span><p class="hint">Sprawdź połączenie z publicznym serwerem CardValue. Jeśli otwierasz plik z dysku, sprawdź ustawienie API_BASE_URL.</p>';document.getElementById('results').style.display='none';setStatus('Wyszukiwanie nie powiodło się: '+err.message);}
+ finally{btn.disabled=false;btn.textContent='Szukaj ponownie';}
+}
+document.getElementById('search').addEventListener('click',searchCard);
+</script></body></html>

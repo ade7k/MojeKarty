@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cardvalue
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: EBAY_MARKETPLACE_ID
+        value: EBAY_PL
+      - key: EBAY_CLIENT_ID
+        sync: false
+      - key: EBAY_CLIENT_SECRET
+        sync: false
